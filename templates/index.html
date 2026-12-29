@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Remote Job Agent</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        header {
+            padding: 25px;
+            background: #1e293b;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Remote Job Agent</h1>
+    <p>Your Personal Remote Job Assistant</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Find Remote Jobs</h2>
+        <p>Search jobs from different remote categories.</p>
+
+        <form action="/search" method="POST">
+            <button type="submit">Search Remote Jobs</button>
+        </form>
+    </div>
+
+
+    {% if notice %}
+        <div class="card">
+             <h3>Gmail Alert Status</h3>
+             <p>{{ notice }}</p>
+        </div>
+    {% endif %}
+
+
+    {% if error %}
+        <div class="card">
+            <h3>Job Search Error</h3>
+            <p>{{ error }}</p>
+        </div>
+    {% endif %}
+
+    {% if jobs %}
+        <h2>Remote Jobs Found: {{ jobs|length }}</h2>
+
+        {% for job in jobs %}
+            <div class="card">
+                <h2>{{ job.title }}</h2>
+
+                <p>Company: {{ job.company_name }}</p>
+                <p>Category: {{ job.category }}</p>
+                <p>Location: {{ job.candidate_required_location }}</p>
+                <p>Job Type: {{ job.job_type }}</p>
+                <p>Salary: {{ job.salary or "Not mentioned" }}</p>
+
+                <a href="{{ job.url }}" target="_blank"
+                   rel="noopener noreferrer">
+                    <button type="button">View Job & Apply</button>
+                </a>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>
